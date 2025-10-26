@@ -12,7 +12,7 @@ GreenRoute AI compares traditional “fastest” routes with optimized “eco”
 
 ## ⚙️ Run Locally
 ```bash
-git clone https://github.com/<your-username>/greenroute-ai.git
+git clone https://github.com/doyfabio-lgtm/greenroute-ai.git
 cd greenroute-ai
 pip install -r requirements.txt
 streamlit run app.py

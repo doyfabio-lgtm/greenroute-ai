@@ -1,0 +1,9 @@
+streamlit
+osmnx
+networkx
+pandas
+numpy
+folium
+matplotlib
+scikit-learn
+watchdog

@@ -44,9 +44,9 @@ if run:
     status = st.empty()
     status.info("Loading road network (this may take ~30-60s)...")
     @st.cache_resource
-    def load_graph():
-        return get_graph_for_point(center_lat, center_lon, dist_m=search_radius)
-    G = load_graph()
+    def load_graph(center_lat, center_lon, radius):
+        return get_graph_for_point(center_lat, center_lon, dist_m=radius)
+    G = load_graph(center_lat, center_lon, search_radius)
     status.info("Graph loaded. Finding nearest network nodes for addresses...")
     # parse start/end inputs
     def parse_latlon(txt):

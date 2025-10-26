@@ -26,7 +26,7 @@ from greenroute_model import (
 
 # ------------------- UI -------------------
 st.set_page_config(page_title="GreenRoute AI", layout="wide")
-st.title("🌍 GreenRoute AI — Eco-Efficient Route Finder (Prototype)")
+st.title("🌍 GreenRoute AI — Eco-Efficient Route Finder")
 
 with st.sidebar:
     st.header("Trip & Vehicle")
@@ -68,14 +68,16 @@ if run:
         dest_node = ox.distance.nearest_nodes(G, e_lon, e_lat)
         status.info("Computing candidate routes...")
         # Compute candidate routes
-        result = compute_candidate_routes(G, orig_node, dest_node)
+        with st.spinner("Computing eco-friendly routes..."):
+             result = compute_candidate_routes(G, orig_node, dest_node)
 
-        # Handle both values safely
-        if result is None or result[0] is None or result[1] is None:
-            st.error("No valid route found between these points. Try choosing closer locations.")
-            st.stop()
-        else:
-            df, paths = result
+             # Handle both values safely
+             if result is None or result[0] is None or result[1] is None:
+                  st.error("No valid route found between these points. Try choosing closer locations.")
+                  st.stop()
+             else:
+                  df, paths = result
+                  st.success("Route computation complete!")
 
         status.success(f"Found {len(paths)} candidate routes.")
         # Evaluate each route

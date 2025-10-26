@@ -34,7 +34,7 @@ with st.sidebar:
     center_lon = st.number_input("Map center longitude", value=-81.3792)
     search_radius = st.slider("Map radius (meters)", 1000, 20000, 6000, step=500)
     start_addr = st.text_input("Start address or lat,lon", "28.5383,-81.3792")
-    end_addr = st.text_input("Destination address or lat,lon", "28.3772,-81.5707")
+    end_addr = st.text_input("Destination address or lat,lon", "28.4772,-81.4307")
     vehicle_type = st.selectbox("Vehicle type", ["gas","hybrid","electric"])
     alpha = st.slider("Eco weight (balance time vs emissions)", 0.0, 1.0, 0.05, 0.01)
     run = st.button("Find Routes")
@@ -43,7 +43,10 @@ with st.sidebar:
 if run:
     status = st.empty()
     status.info("Loading road network (this may take ~30-60s)...")
-    G = get_graph_for_point(center_lat, center_lon, dist_m=search_radius)
+    @st.cache_resource
+    def load_graph():
+        return get_graph_for_point(center_lat, center_lon, dist_m=search_radius)
+    G = load_graph()
     status.info("Graph loaded. Finding nearest network nodes for addresses...")
     # parse start/end inputs
     def parse_latlon(txt):
